@@ -1,4 +1,4 @@
-package com.sse.sse.dto.request;
+package com.sse.sse.dto.post;
 
 public class PostRequestDto {
     private String title;

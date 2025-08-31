@@ -1,4 +1,4 @@
-package com.sse.sse.dto.response;
+package com.sse.sse.dto.post;
 
 import com.sse.sse.aggregate.Post;
 

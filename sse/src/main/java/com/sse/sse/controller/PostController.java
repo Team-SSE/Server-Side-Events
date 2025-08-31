@@ -1,9 +1,9 @@
 package com.sse.sse.controller;
 
 import com.sse.sse.aggregate.Post;
-import com.sse.sse.dto.request.PostRequestDto;
-import com.sse.sse.dto.response.PostDetailResponseDto;
-import com.sse.sse.dto.response.PostResponseDto;
+import com.sse.sse.dto.post.PostRequestDto;
+import com.sse.sse.dto.post.PostDetailResponseDto;
+import com.sse.sse.dto.post.PostResponseDto;
 import com.sse.sse.service.PostService;
 
 import java.util.InputMismatchException;

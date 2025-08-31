@@ -2,7 +2,7 @@ package com.sse.sse.service;
 
 import com.sse.sse.aggregate.Member;
 import com.sse.sse.aggregate.Post;
-import com.sse.sse.dto.request.PostRequestDto;
+import com.sse.sse.dto.post.PostRequestDto;
 import com.sse.sse.repository.PostRepository;
 
 import java.util.List;
