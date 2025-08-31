@@ -6,6 +6,7 @@ import com.sse.sse.dto.member.SignInDto;
 import com.sse.sse.dto.member.SignupDto;
 import com.sse.sse.repository.MemberRepository;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class MemberService {
@@ -72,5 +73,17 @@ public class MemberService {
 
     public void updateMember(Long memberId, String newPassword, String newNickname) {
         memberRepository.updateMember(memberId, newPassword, newNickname);
+    }
+
+    public Boolean toggleNotification(Long memberId) {
+        return memberRepository.toggleNotificationStatus(memberId);
+    }
+
+    public Boolean getNotificationStatus(Long memberId) {
+        return memberRepository.getNotificationStatus(memberId);
+    }
+
+    public LocalDateTime getSignedInTime(Long memberId) {
+        return memberRepository.getSignedInTime(memberId);
     }
 }

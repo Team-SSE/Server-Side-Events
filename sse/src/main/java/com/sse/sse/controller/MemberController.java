@@ -127,4 +127,22 @@ public class MemberController {
             }
         }
     }
+
+    public void toggleNotification() {
+        System.out.println("알림 수신 여부를 변경합니다.");
+
+        String email = MyUtil.checkInputText("이메일", "이메일을 입력해주세요: ");
+        Long memberId = memberService.getMemberId(email);
+        Boolean currentStatus = memberService.getNotificationStatus(memberId);
+
+        if(memberService.getMemberId(email) < 0) {
+            System.out.println("회원이 아닙니다.");
+        } else if (memberService.getSignedInTime(memberId) == null) {
+            System.out.println("현재 로그인 상태가 아닙니다. 로그인 후 진행해주세요.");
+        } else {
+            System.out.println("변경 전 알림 수신 상태: " + (currentStatus ? "ON" : "OFF"));
+            Boolean newStatus = memberService.toggleNotification(memberId);
+            System.out.println("변경 후 알림 수신 상태: " + (newStatus ? "ON" : "OFF"));
+        }
+    }
 }

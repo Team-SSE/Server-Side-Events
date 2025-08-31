@@ -140,4 +140,24 @@ public class MemberRepository {
         saveMembers();
     }
 
+    public Boolean getNotificationStatus(Long memberId) {
+        return memberList.stream()
+                .filter(member -> member.getId().equals(memberId))
+                .findFirst()
+                .map(Member::isNotificationStatus)
+                .orElse(null);
+    }
+
+    public Boolean toggleNotificationStatus(Long memberId) {
+        return memberList.stream()
+                .filter(member -> member.getId().equals(memberId))
+                .findFirst()
+                .map(member -> {
+                    boolean current = member.isNotificationStatus();
+                    member.setNotificationStatus(!current);
+                    saveMembers();
+                    return member.isNotificationStatus();
+                })
+                .orElse(false);
+    }
 }
