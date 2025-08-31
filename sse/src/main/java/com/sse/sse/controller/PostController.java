@@ -1,6 +1,7 @@
 package com.sse.sse.controller;
 
 import com.sse.sse.aggregate.Post;
+import com.sse.sse.common.MyUtil;
 import com.sse.sse.dto.post.PostRequestDto;
 import com.sse.sse.dto.post.PostDetailResponseDto;
 import com.sse.sse.dto.post.PostResponseDto;
@@ -22,8 +23,8 @@ public class PostController {
     public void registPost() {
         System.out.println("게시물 등록을 시작합니다.");
 
-        final String title = inputText("제목", "제목을 입력해주세요: ");
-        final String content = inputText("내용", "내용을 입력해주세요: ");
+        final String title = MyUtil.checkInputText("제목", "제목을 입력해주세요: ");
+        final String content = MyUtil.checkInputText("내용", "내용을 입력해주세요: ");
 
         final PostRequestDto requestDto = new PostRequestDto(title, content);
 
@@ -122,14 +123,14 @@ public class PostController {
 
                 switch (input) {
                     case 1:
-                        title = inputText("제목", "제목을 입력해주세요: ");
+                        title = MyUtil.checkInputText("제목", "제목을 입력해주세요: ");
                         break;
                     case 2:
-                        content = inputText("내용", "내용을 입력해주세요: ");
+                        content = MyUtil.checkInputText("내용", "내용을 입력해주세요: ");
                         break;
                     case 3:
-                        title = inputText("제목", "제목을 입력해주세요: ");
-                        content = inputText("내용", "내용을 입력해주세요: ");
+                        title = MyUtil.checkInputText("제목", "제목을 입력해주세요: ");
+                        content = MyUtil.checkInputText("내용", "내용을 입력해주세요: ");
                         break;
                     case 4:
                         System.out.println("게시물 수정을 취소하고 이전 메뉴로 돌아갑니다.");
@@ -148,23 +149,5 @@ public class PostController {
         } catch (InputMismatchException e) {
             System.out.println("게시물 수정 중 오류가 발생했습니다. 입력 값을 확인하거나 다시 시도해 주세요.");
         }
-    }
-
-    private String inputText(final String target, final String inputMessage) {
-        Scanner sc = new Scanner(System.in);
-        String input = null;
-
-        while (true) {
-            System.out.print(inputMessage);
-            input = sc.nextLine();
-
-            if (input.trim().length() != 0) {
-                break;
-            }
-
-            System.out.println(target + "(이)가 입력되지 않았습니다. 다시 입력해주세요.");
-        }
-
-        return input;
     }
 }
