@@ -35,7 +35,7 @@ public class MemberService {
         return memberRepository.signup(newMember);
     }
 
-    public Long signIn(final SignInDto dto) {
+    public Long checkPassword(final SignInDto dto) {
         Long result = -1L;
 
         ArrayList<Member> memberList = memberRepository.findAllMembers();
@@ -61,5 +61,29 @@ public class MemberService {
         }
 
         return false;
+    }
+
+    public MemberStatus getMemberStatus(final Long attemptMemberId) {
+        return memberRepository.getMemberStatus(attemptMemberId);
+    }
+
+    public void deactivate(final Long attemptMemberId) {
+        memberRepository.deactivateMemberStatus(attemptMemberId);
+    }
+
+    public void updateMember(Long memberId, String newPassword, String newNickname) {
+        memberRepository.updateMember(memberId, newPassword, newNickname);
+    }
+
+    public Boolean toggleNotification(Long memberId) {
+        return memberRepository.toggleNotificationStatus(memberId);
+    }
+
+    public Boolean getNotificationStatus(Long memberId) {
+        return memberRepository.getNotificationStatus(memberId);
+    }
+
+    public LocalDateTime getSignedInTime(Long memberId) {
+        return memberRepository.getSignedInTime(memberId);
     }
 }

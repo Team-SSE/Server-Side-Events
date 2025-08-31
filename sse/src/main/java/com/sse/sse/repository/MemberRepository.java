@@ -1,6 +1,7 @@
 package com.sse.sse.repository;
 
 import com.sse.sse.aggregate.Member;
+import com.sse.sse.aggregate.enums.MemberStatus;
 import com.sse.sse.config.stream.MyObjectOutput;
 
 import java.io.*;
@@ -36,6 +37,19 @@ public class MemberRepository {
         } catch (IOException e) {
             throw new RuntimeException(e);
         } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void saveMembers() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(file)))) {
+            for (Member member : memberList) {
+                oos.writeObject(member);
+            }
+            oos.flush();
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
@@ -94,5 +108,56 @@ public class MemberRepository {
     public void removeSignedInMember(final Long memberId) {
         signedInMember.remove(memberId);
 //        System.out.println(signedInMember);
+    }
+
+    public MemberStatus getMemberStatus(final Long memberId) {
+        return memberList.stream()
+                .filter(member -> member.getId().equals(memberId))
+                .findFirst()
+                .map(Member::getMemberStatus)
+                .orElse(null);
+    }
+
+    public void deactivateMemberStatus(final Long attemptMemberId) {
+        memberList.stream()
+                .filter(member -> member.getId().equals(attemptMemberId))
+                .findFirst()
+                .ifPresent(member -> member.setMemberStatus(MemberStatus.DEACTIVE));
+    }
+
+    public void updateMember(Long memberId, String newPassword, String newNickname) {
+        memberList.stream()
+                .filter(member -> member.getId().equals(memberId))
+                .findFirst()
+                .ifPresent(member -> {
+                    if(newPassword != null && !newPassword.isBlank()) {
+                        member.setPassword(newPassword);
+                    }
+                    if(newNickname != null && !newNickname.isBlank()) {
+                        member.setNickname(newNickname);
+                    }
+                });
+        saveMembers();
+    }
+
+    public Boolean getNotificationStatus(Long memberId) {
+        return memberList.stream()
+                .filter(member -> member.getId().equals(memberId))
+                .findFirst()
+                .map(Member::isNotificationStatus)
+                .orElse(null);
+    }
+
+    public Boolean toggleNotificationStatus(Long memberId) {
+        return memberList.stream()
+                .filter(member -> member.getId().equals(memberId))
+                .findFirst()
+                .map(member -> {
+                    boolean current = member.isNotificationStatus();
+                    member.setNotificationStatus(!current);
+                    saveMembers();
+                    return member.isNotificationStatus();
+                })
+                .orElse(false);
     }
 }
