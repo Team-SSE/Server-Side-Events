@@ -69,4 +69,8 @@ public class MemberService {
     public void deactivate(final Long attemptMemberId) {
         memberRepository.deactivateMemberStatus(attemptMemberId);
     }
+
+    public void updateMember(Long memberId, String newPassword, String newNickname) {
+        memberRepository.updateMember(memberId, newPassword, newNickname);
+    }
 }

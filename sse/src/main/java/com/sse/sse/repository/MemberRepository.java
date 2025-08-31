@@ -41,6 +41,19 @@ public class MemberRepository {
         }
     }
 
+    private void saveMembers() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(file)))) {
+            for (Member member : memberList) {
+                oos.writeObject(member);
+            }
+            oos.flush();
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public ArrayList<Member> findAllMembers() {
         return memberList;
     }
@@ -111,4 +124,20 @@ public class MemberRepository {
                 .findFirst()
                 .ifPresent(member -> member.setMemberStatus(MemberStatus.DEACTIVE));
     }
+
+    public void updateMember(Long memberId, String newPassword, String newNickname) {
+        memberList.stream()
+                .filter(member -> member.getId().equals(memberId))
+                .findFirst()
+                .ifPresent(member -> {
+                    if(newPassword != null && !newPassword.isBlank()) {
+                        member.setPassword(newPassword);
+                    }
+                    if(newNickname != null && !newNickname.isBlank()) {
+                        member.setNickname(newNickname);
+                    }
+                });
+        saveMembers();
+    }
+
 }
