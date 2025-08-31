@@ -1,6 +1,7 @@
 package com.sse.sse.repository;
 
 import com.sse.sse.aggregate.Member;
+import com.sse.sse.aggregate.enums.MemberStatus;
 import com.sse.sse.config.stream.MyObjectOutput;
 
 import java.io.*;
@@ -94,5 +95,20 @@ public class MemberRepository {
     public void removeSignedInMember(final Long memberId) {
         signedInMember.remove(memberId);
 //        System.out.println(signedInMember);
+    }
+
+    public MemberStatus getMemberStatus(final Long memberId) {
+        return memberList.stream()
+                .filter(member -> member.getId().equals(memberId))
+                .findFirst()
+                .map(Member::getMemberStatus)
+                .orElse(null);
+    }
+
+    public void deactivateMemberStatus(final Long attemptMemberId) {
+        memberList.stream()
+                .filter(member -> member.getId().equals(attemptMemberId))
+                .findFirst()
+                .ifPresent(member -> member.setMemberStatus(MemberStatus.DEACTIVE));
     }
 }

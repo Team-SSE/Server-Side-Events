@@ -1,5 +1,6 @@
 package com.sse.sse.controller;
 
+import com.sse.sse.aggregate.enums.MemberStatus;
 import com.sse.sse.common.MyUtil;
 import com.sse.sse.dto.member.SignInDto;
 import com.sse.sse.dto.member.SignupDto;
@@ -35,13 +36,13 @@ public class MemberController {
         String password = MyUtil.checkInputText("비밀번호", "비밀번호를 입력해주세요: ");
 
         SignInDto dto = new SignInDto(email, password);
-        Long attemptMemberId = memberService.signIn(dto);
+        Long attemptMemberId = memberService.checkPassword(dto);
 
         if (attemptMemberId > 0) {
             System.out.println("로그인에 성공하였습니다.");
             memberService.putSignedInMember(attemptMemberId);
         } else {
-            System.out.println("로그인에 실패하였습니다. 아이디/비밀번호를 다시 확인해주세요");
+            System.out.println("로그인에 실패하였습니다. 이메일/비밀번호를 다시 확인해주세요.");
         }
     }
 
@@ -55,6 +56,27 @@ public class MemberController {
             System.out.println("현재 로그인 상태가 아닙니다.");
         } else {
             System.out.println("로그아웃에 성공하였습니다.");
+        }
+    }
+
+    public void deactivate() {
+        System.out.println("회원 탈퇴를 진행합니다.");
+
+        String email = MyUtil.checkInputText("이메일", "이메일을 입력해주세요: ");
+        String password = MyUtil.checkInputText("비밀번호", "비밀번호를 입력해주세요: ");
+
+        SignInDto dto = new SignInDto(email, password);
+        Long attemptMemberId = memberService.checkPassword(dto);
+
+        if(memberService.getMemberId(email) < 0) {
+            System.out.println("회원이 아닙니다.");
+        } else if (memberService.getMemberStatus(attemptMemberId) != MemberStatus.ACTIVE) {
+            System.out.println("이미 탈퇴한 회원입니다.");
+        } else if (attemptMemberId < 0) {
+            System.out.println("회원 탈퇴에 실패하였습니다. 이메일/비밀번호를 다시 확인해주세요.");
+        } else {
+            memberService.deactivate(attemptMemberId);
+            System.out.println("회원 탈퇴에 성공하였습니다.");
         }
     }
 }

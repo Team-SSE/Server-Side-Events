@@ -6,7 +6,6 @@ import com.sse.sse.dto.member.SignInDto;
 import com.sse.sse.dto.member.SignupDto;
 import com.sse.sse.repository.MemberRepository;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class MemberService {
@@ -35,7 +34,7 @@ public class MemberService {
         return memberRepository.signup(newMember);
     }
 
-    public Long signIn(final SignInDto dto) {
+    public Long checkPassword(final SignInDto dto) {
         Long result = -1L;
 
         ArrayList<Member> memberList = memberRepository.findAllMembers();
@@ -61,5 +60,13 @@ public class MemberService {
         }
 
         return false;
+    }
+
+    public MemberStatus getMemberStatus(final Long attemptMemberId) {
+        return memberRepository.getMemberStatus(attemptMemberId);
+    }
+
+    public void deactivate(final Long attemptMemberId) {
+        memberRepository.deactivateMemberStatus(attemptMemberId);
     }
 }
